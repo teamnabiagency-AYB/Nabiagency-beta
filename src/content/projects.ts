@@ -83,6 +83,8 @@ export type Project = {
   cover?: ProjectCover;
   /** Précision affichée quand la couverture est une planche éditoriale et non une photo. */
   coverNote?: string;
+  /** Affiche le bandeau texte sur la couverture. Mettre à false pour un visuel déjà composé. */
+  coverOverlay?: boolean;
   /** Thème dominant du visuel : colore l'écran de chargement d'une tuile. */
   dominant?: string;
   /** Libellé court de la famille de projet, affiché au-dessus du nom sur la carte. */
@@ -332,13 +334,14 @@ export const PROJECTS: Project[] = [
   ],
   status: "publie",
   cover: {
-    src: "/media/photos/the-colorsmith-poster.avif",
-    alt: "Coupe-close d'une peinture automobile personnalisée THE COLOR SMITH, couleurs vibrantes et détails techniques",
-    width: 1200,
-    height: 1600,
+    src: "/media/photos/the-colorsmith-content-session.png",
+    alt: "Nabi Content Session — Votre contenu. Créé. Monté. Prêt à poster. Les 4 étapes de la production de contenu THE COLOR SMITH.",
+    width: 1788,
+    height: 2240,
     position: "50% 50%",
   },
   coverNote: "Screenshots du contenu produit pour THE COLOR SMITH.",
+  coverOverlay: false,
   dominant: "#121212",
   logo: {
     src: "/media/clients/the-colorsmith.png",
@@ -353,17 +356,10 @@ export const PROJECTS: Project[] = [
     title: "Production THE COLOR SMITH",
     images: [
       {
-        src: "/media/photos/the-colorsmith-content-session.avif",
-        alt: "Nabi Content Session — Votre contenu. Créé. Monté. Prêt à poster. Les 4 étapes : préparation et direction artistique, tournage clé en main, montage, Reels et carrousels, prêt à publier.",
-        width: 1600,
-        height: 2004,
-        caption: "Nabi Content Session — votre contenu créé, monté et prêt à poster.",
-      },
-      {
-        src: "/media/photos/the-colorsmith-poster.avif",
-        alt: "Coupe-close d'une peinture automobile personnalisée THE COLOR SMITH",
-        width: 1200,
-        height: 1600,
+        src: "/media/photos/the-colorsmith-content-session.png",
+        alt: "Nabi Content Session — Votre contenu. Créé. Monté. Prêt à poster. Les 4 étapes de la production de contenu THE COLOR SMITH.",
+        width: 1788,
+        height: 2240,
         caption: "Extraits du contenu photo.",
       },
     ],

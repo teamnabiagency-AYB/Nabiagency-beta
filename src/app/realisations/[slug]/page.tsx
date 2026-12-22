@@ -122,7 +122,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <CoverPlate
               project={project}
               variant="hero"
-              className="mx-auto aspect-[4/5] w-full max-w-[34rem] rounded-[1.6rem] border border-ink/10 sm:aspect-[3/4]"
+              className={
+                project.coverOverlay === false
+                  ? "mx-auto aspect-[4/5] w-full max-w-[36rem] rounded-[1.6rem] border border-ink/10"
+                  : "mx-auto aspect-[4/5] w-full max-w-[34rem] rounded-[1.6rem] border border-ink/10 sm:aspect-[3/4]"
+              }
             />
           ) : (
             <CoverPlate
@@ -147,7 +151,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ) : null}
             </div>
 
-            <div className={gallery.images.length === 0 ? "mt-8" : "mt-8 grid gap-3 sm:gap-4 md:grid-cols-2"}>
+            <div
+              className={
+                gallery.images.length === 0
+                  ? "mt-8"
+                  : gallery.images.length === 1 && !gallery.video
+                    ? "mx-auto mt-8 max-w-3xl"
+                    : "mt-8 grid gap-3 sm:gap-4 md:grid-cols-2"
+              }
+            >
               {gallery.video ? (
                 <figure className="group relative isolate overflow-hidden rounded-2xl border border-ink/12 bg-ink">
                   <div
@@ -198,6 +210,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     width={image.width}
                     height={image.height}
                     sizes="(max-width: 768px) 100vw, 50vw"
+                    quality={90}
                     className="h-auto w-full object-cover"
                   />
                   {image.caption ? (

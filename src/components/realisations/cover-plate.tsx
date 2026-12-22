@@ -86,11 +86,16 @@ export function CoverPlate({
           sizes={variant === "hero" ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 768px) 100vw, 620px"}
           style={{ objectPosition: project.cover.position ?? "50% 50%" }}
           className="object-cover"
+          quality={90}
           priority={variant === "hero"}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/35" aria-hidden="true" />
-        <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
-        {chrome}
+        {project.coverOverlay === false ? null : (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/35" aria-hidden="true" />
+            <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
+            {chrome}
+          </>
+        )}
       </div>
     );
   }
