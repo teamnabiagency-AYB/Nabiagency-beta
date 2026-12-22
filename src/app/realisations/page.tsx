@@ -80,7 +80,7 @@ export default function RealisationsPage() {
                 </div>
                 <a href="/contact#formulaire" className="outline hover:bg-paper hover:text-ink py-2 px-4 rounded">Parler de votre marque</a>
               </div>
-              <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {CLIENT_LOGOS.map((logo) => (
                   <li key={logo.name} className="flex min-h-[7rem] items-center justify-center rounded-xl border border-paper/20 bg-white px-4">
                     <Image

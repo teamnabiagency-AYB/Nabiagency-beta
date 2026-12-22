@@ -66,6 +66,8 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { name: "Baldé Sols", src: "/media/clients/balde-sols.png", width: 161, height: 118 },
   { name: "Britannica Academy", src: "/media/clients/britannica-academy.png", width: 194, height: 167 },
   { name: "Africa Sports Expo", src: "/media/clients/africa-sports-expo.png", width: 168, height: 78 },
+  { name: "THE COLOR SMITH", src: "/media/clients/the-colorsmith.png", width: 512, height: 512 },
+  { name: "Roll’School", src: "/media/clients/roll-school.png", width: 607, height: 799 },
 ];
 
 const normalizeName = (value: string) =>

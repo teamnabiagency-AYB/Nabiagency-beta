@@ -117,7 +117,7 @@ export function Trust() {
           </div>
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {CLIENT_LOGOS.map((logo, index) => (
             <li
               key={logo.name}
