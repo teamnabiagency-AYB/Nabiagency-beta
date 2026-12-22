@@ -197,6 +197,75 @@
 
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
+
+  .client-logo-badge {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 11rem;
+    aspect-ratio: 1;
+    border-radius: 999px;
+  }
+
+  @media (min-width: 768px) {
+    .client-logo-badge {
+      max-width: clamp(9rem, 19vw, 12.5rem);
+    }
+  }
+
+  .client-logo-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+      from 0deg,
+      rgba(184, 124, 226, 0.12) 0deg,
+      var(--color-lilac) 70deg,
+      var(--color-violet) 140deg,
+      rgba(242, 241, 237, 0.95) 200deg,
+      var(--color-lilac) 265deg,
+      var(--color-violet) 315deg,
+      rgba(184, 124, 226, 0.12) 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: spin 5.5s linear infinite;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .client-logo-badge__disc {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 0.6rem);
+    height: calc(100% - 0.6rem);
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fbfaf7 62%, #eceae4 100%);
+    box-shadow:
+      0 20px 48px -22px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.55s var(--ease-expo);
+  }
+
+  .group:hover .client-logo-badge__disc {
+    transform: scale(1.045);
+  }
+
+  .client-logo-badge__logo {
+    width: 94%;
+    height: clamp(3.1rem, 15vw, 5rem);
+    object-fit: contain;
+  }
 }
 
 @layer utilities {

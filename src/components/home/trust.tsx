@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BadgeCheck, Eye, Gauge, Quote, ShieldCheck } from "lucide-react";
 import { CLIENT_LOGOS, PUBLISHED_TESTIMONIALS, getClientLogo, type Testimonial } from "@/content/testimonials";
 import { PROJECTS } from "@/content/projects";
+import { ClientLogoBadge } from "@/components/ui/client-logo-badge";
 
 const COMMITMENTS = [
   {
@@ -117,21 +118,15 @@ export function Trust() {
           </div>
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-4 md:gap-y-9">
           {CLIENT_LOGOS.map((logo, index) => (
             <li
               key={logo.name}
               data-reveal
               style={{ "--reveal-delay": `${index * 60}ms` } as React.CSSProperties}
-              className="group flex h-[7rem] items-center justify-center rounded-xl border border-paper/20 bg-white px-4 transition-colors duration-500 hover:border-lilac/50"
+              className="group flex items-center justify-center"
             >
-              <Image
-                src={logo.src}
-                alt={`Logo ${logo.name}`}
-                width={logo.width}
-                height={logo.height}
-                className="h-12 w-auto max-w-full object-contain opacity-80 transition-opacity duration-500 group-hover:opacity-100"
-              />
+              <ClientLogoBadge logo={logo} />
             </li>
           ))}
         </ul>

@@ -346,8 +346,8 @@ export const PROJECTS: Project[] = [
   logo: {
     src: "/media/clients/the-colorsmith.png",
     alt: "THE COLOR SMITH",
-    width: 512,
-    height: 512,
+    width: 395,
+    height: 349,
   },
   palette: { from: "#121212", to: "#8c19b9", ink: "#f2f1ed" },
   summary:

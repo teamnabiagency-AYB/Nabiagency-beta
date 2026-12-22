@@ -9,8 +9,9 @@
  *   Aucun avis n’est inventé, aucun nom propre n’est reformulé sans l’accord du client.
  *
  * Les logos correspondent à des clients réels et proviennent des fichiers clients
- * fournis par l’agence (aucun logo n’est redessiné, recoloré ni retravaillé :
- * les fichiers sont simplement recadrés sur leur encre, fond d’origine conservé).
+ * fournis par l’agence. Les fichiers sont détourés sur fond transparent ; les logos
+ * initialement blancs sur fond sombre sont déclinés en encre foncée pour rester
+ * lisibles sur les pastilles claires.
  */
 
 /** Statut d’un avis : seul "publie" est affiché sur le site. */
@@ -54,20 +55,20 @@ export type ClientLogo = {
 };
 
 export const CLIENT_LOGOS: ClientLogo[] = [
-  { name: "Blindside", src: "/media/clients/blindside.png", width: 193, height: 74 },
-  { name: "Shera’Yaz", src: "/media/clients/shera-yaz.png", width: 295, height: 168 },
+  { name: "Blindside", src: "/media/clients/blindside.png", width: 186, height: 66 },
+  { name: "Shera’Yaz", src: "/media/clients/shera-yaz.png", width: 229, height: 74 },
   {
     name: "Make my Day — Help Mariage",
     aliases: ["Help Mariage", "Make my Day"],
     src: "/media/clients/make-my-day.png",
-    width: 189,
-    height: 142,
+    width: 182,
+    height: 138,
   },
-  { name: "Baldé Sols", src: "/media/clients/balde-sols.png", width: 161, height: 118 },
-  { name: "Britannica Academy", src: "/media/clients/britannica-academy.png", width: 194, height: 167 },
-  { name: "Africa Sports Expo", src: "/media/clients/africa-sports-expo.png", width: 168, height: 78 },
-  { name: "THE COLOR SMITH", src: "/media/clients/the-colorsmith.png", width: 512, height: 512 },
-  { name: "Roll’School", src: "/media/clients/roll-school.png", width: 607, height: 799 },
+  { name: "Baldé Sols", src: "/media/clients/balde-sols.png", width: 154, height: 111 },
+  { name: "Britannica Academy", src: "/media/clients/britannica-academy.png", width: 186, height: 168 },
+  { name: "Africa Sports Expo", src: "/media/clients/africa-sports-expo.png", width: 161, height: 71 },
+  { name: "THE COLOR SMITH", src: "/media/clients/the-colorsmith.png", width: 395, height: 349 },
+  { name: "Roll’School", src: "/media/clients/roll-school.png", width: 563, height: 755 },
 ];
 
 const normalizeName = (value: string) =>

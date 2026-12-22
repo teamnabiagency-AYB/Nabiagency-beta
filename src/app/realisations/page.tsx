@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { SectorArt } from "@/components/ui/sector-art";
+import { ClientLogoBadge } from "@/components/ui/client-logo-badge";
 import { ContactCTA } from "@/components/layout/contact-cta";
 import { ProjectGrid } from "@/components/realisations/project-grid";
 import type { Project } from "@/content/projects"; import { PROJECTS, PROJECT_CATEGORIES } from "@/content/projects";
@@ -80,16 +80,10 @@ export default function RealisationsPage() {
                 </div>
                 <a href="/contact#formulaire" className="outline hover:bg-paper hover:text-ink py-2 px-4 rounded">Parler de votre marque</a>
               </div>
-              <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-4 md:gap-y-9">
                 {CLIENT_LOGOS.map((logo) => (
-                  <li key={logo.name} className="flex min-h-[7rem] items-center justify-center rounded-xl border border-paper/20 bg-white px-4">
-                    <Image
-                      src={logo.src}
-                      alt={`Logo ${logo.name}`}
-                      width={logo.width}
-                      height={logo.height}
-                      className="h-12 w-auto max-w-full object-contain"
-                    />
+                  <li key={logo.name} className="group flex items-center justify-center">
+                    <ClientLogoBadge logo={logo} />
                   </li>
                 ))}
               </ul>
