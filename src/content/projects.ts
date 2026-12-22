@@ -343,8 +343,8 @@ export const PROJECTS: Project[] = [
   logo: {
     src: "/media/clients/the-colorsmith.png",
     alt: "THE COLOR SMITH",
-    width: 200,
-    height: 120,
+    width: 512,
+    height: 512,
   },
   palette: { from: "#121212", to: "#8c19b9", ink: "#f2f1ed" },
   summary:
@@ -353,20 +353,20 @@ export const PROJECTS: Project[] = [
     title: "Production THE COLOR SMITH",
     images: [
       {
+        src: "/media/photos/the-colorsmith-content-session.avif",
+        alt: "Nabi Content Session — Votre contenu. Créé. Monté. Prêt à poster. Les 4 étapes : préparation et direction artistique, tournage clé en main, montage, Reels et carrousels, prêt à publier.",
+        width: 1600,
+        height: 2004,
+        caption: "Nabi Content Session — votre contenu créé, monté et prêt à poster.",
+      },
+      {
         src: "/media/photos/the-colorsmith-poster.avif",
         alt: "Coupe-close d'une peinture automobile personnalisée THE COLOR SMITH",
-        width: 135,
-        height: 240,
+        width: 1200,
+        height: 1600,
         caption: "Extraits du contenu photo.",
       },
     ],
-    video: {
-      src: "/media/videos/the-colorsmith.mp4",
-      poster: "/media/photos/the-colorsmith-poster.avif",
-      title: "Extrait vidéo THE COLOR SMITH",
-      label: "Vidéo principale",
-      duration: "7 min 36 s",
-    },
   },
   },
 ];
