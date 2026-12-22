@@ -114,7 +114,7 @@ export const contactSchema = z.object({
   message: z.string().trim().max(4000, "Votre message est trop long (4 000 caractères maximum).").optional().default(""),
 
   consent: z.literal(true, { message: "Merci d’accepter l’utilisation de vos informations." }),
-  website: z.string().max(0).optional().default(""),
+  website: z.string().max(500).optional().default(""),
   // Anti-spam : horodatage invisible du début de saisie.
   startedAt: z.number().int().nonnegative().optional(),
 });
