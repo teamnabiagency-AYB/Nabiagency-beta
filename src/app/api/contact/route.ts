@@ -13,6 +13,9 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/** Boîte de réception de l'agence, utilisée si la variable d'environnement est absente. */
+const DEFAULT_CONTACT_EMAIL = "team.nabiagency@gmail.com";
+
 type Bucket = { count: number; reset: number };
 const buckets = new Map<string, Bucket>();
 
@@ -76,7 +79,18 @@ async function sendEmail(params: {
     }),
     signal: AbortSignal.timeout(12_000),
   });
-  if (!response.ok) throw new Error(`Resend ${response.status}`);
+
+  const body = (await response.json().catch(() => null)) as
+    | { id?: string; message?: string; name?: string }
+    | null;
+
+  if (!response.ok) {
+    throw new Error(
+      `Resend ${response.status}${body?.name ? ` (${body.name})` : ""}: ${body?.message ?? "réponse illisible"}`,
+    );
+  }
+
+  return body?.id ?? null;
 }
 
 async function sendWhatsApp(params: { apiKey: string; to: string; text: string }) {
@@ -107,6 +121,17 @@ async function sendWebhook(url: string, payload: Record<string, unknown>) {
 }
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== request.headers.get("host")) {
+        return NextResponse.json({ ok: false, message: "Origine non autorisée." }, { status: 403 });
+      }
+    } catch {
+      return NextResponse.json({ ok: false, message: "Origine non autorisée." }, { status: 403 });
+    }
+  }
+
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     request.headers.get("x-real-ip") ||
@@ -145,9 +170,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  // Chronomètre invisible : une soumission instantanée est très probablement automatisée.
+  if (data.startedAt) {
+    const elapsed = Date.now() - data.startedAt;
+    if (elapsed < 1_200) {
+      return NextResponse.json({ ok: true });
+    }
+  }
+
   const webhook = process.env.CONTACT_WEBHOOK_URL;
   const apiKey = process.env.RESEND_API_KEY;
-  const emailTo = process.env.CONTACT_EMAIL_TO || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+  const emailTo =
+    process.env.CONTACT_EMAIL_TO || process.env.NEXT_PUBLIC_CONTACT_EMAIL || DEFAULT_CONTACT_EMAIL;
   const emailFrom = process.env.CONTACT_EMAIL_FROM || "NABI AGENCY <onboarding@resend.dev>";
   const emailConfigured = Boolean(apiKey && emailTo);
 
@@ -191,7 +225,10 @@ export async function POST(request: Request) {
       ? `${fullText.slice(0, 1800)}\n\n[…] Message raccourci pour WhatsApp.`
       : fullText;
 
-  const tasks: { channel: "webhook" | "email" | "whatsapp"; run: () => Promise<void> }[] = [];
+  const tasks: {
+    channel: "webhook" | "email" | "whatsapp";
+    run: () => Promise<string | null | void>;
+  }[] = [];
 
   if (webhook) {
     tasks.push({ channel: "webhook", run: () => sendWebhook(webhook, summary) });
@@ -219,12 +256,14 @@ export async function POST(request: Request) {
 
   const delivered = { email: false, whatsapp: false, webhook: false };
   const failures: string[] = [];
+  let emailId: string | null = null;
 
   await Promise.all(
     tasks.map(async (task) => {
       try {
-        await task.run();
+        const result = await task.run();
         delivered[task.channel] = true;
+        if (task.channel === "email" && typeof result === "string") emailId = result;
       } catch (error) {
         failures.push(task.channel);
         console.error(`[contact] Échec du canal ${task.channel} :`, error);
@@ -232,12 +271,16 @@ export async function POST(request: Request) {
     }),
   );
 
+  if (delivered.email && emailId) {
+    console.info(`[contact] Email Resend accepté : ${emailId}`);
+  }
+
   if (!delivered.email && !delivered.whatsapp && !delivered.webhook) {
     return NextResponse.json(
       {
         ok: false,
         configured: true,
-        message: "L’envoi a échoué. Merci de réessayer ou de nous contacter directement.",
+        message: "Une erreur est survenue lors de l’envoi. Veuillez réessayer.",
       },
       { status: 502 },
     );

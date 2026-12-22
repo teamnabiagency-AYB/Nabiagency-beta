@@ -37,6 +37,7 @@ type Values = {
   message: string;
   consent: boolean;
   website: string;
+  startedAt: number;
 };
 
 const inputClass =
@@ -81,6 +82,7 @@ export function ContactForm({
     message: defaults.pack ? `Bonjour, je souhaite recevoir des informations sur la formule « ${defaults.pack} ».` : "",
     consent: false,
     website: "",
+    startedAt: Date.now(),
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -187,10 +189,10 @@ export function ContactForm({
         return;
       }
       if (result.errors) setErrors(result.errors);
-      setServerMessage(result.message || "L’envoi a échoué. Merci de réessayer.");
+      setServerMessage(result.message || "Une erreur est survenue lors de l’envoi. Veuillez réessayer.");
       setStatus("error");
     } catch {
-      setServerMessage("Connexion impossible. Vérifiez votre réseau et réessayez.");
+      setServerMessage("Une erreur est survenue lors de l’envoi. Veuillez réessayer.");
       setStatus("error");
     }
   }
@@ -220,7 +222,7 @@ export function ContactForm({
         </span>
         <h2 className="mt-6 font-display text-[1.7rem] font-semibold tracking-[-0.03em]">Demande reçue.</h2>
         <p className="mt-3 max-w-md text-[0.9rem] leading-relaxed text-ink-mute">
-          Merci {values.name.split(" ")[0]}. Votre demande de devis est arrivée chez NABI Agency : nous revenons vers vous personnellement avec une proposition adaptée.
+          Merci ! Votre demande a bien été envoyée. Notre équipe reviendra vers vous rapidement.
         </p>
 
         {!whatsappSent && waHref ? (
@@ -239,7 +241,7 @@ export function ContactForm({
           onClick={() => {
             setStatus("idle");
             setDelivery(null);
-            setValues((current) => ({ ...current, message: "" }));
+            setValues((current) => ({ ...current, message: "", startedAt: Date.now() }));
           }}
           className="mt-6 inline-flex items-center gap-2 text-[0.8rem] font-semibold text-violet hover:underline"
         >

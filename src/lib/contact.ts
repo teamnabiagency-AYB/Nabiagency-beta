@@ -115,6 +115,8 @@ export const contactSchema = z.object({
 
   consent: z.literal(true, { message: "Merci d’accepter l’utilisation de vos informations." }),
   website: z.string().max(0).optional().default(""),
+  // Anti-spam : horodatage invisible du début de saisie.
+  startedAt: z.number().int().nonnegative().optional(),
 });
 
 export type ContactPayload = z.infer<typeof contactSchema>;
